@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, MapPin } from 'lucide-react'
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import { useLanguage } from '@/components/language-provider'
 import { CountryFlag } from './country-flag'
 import type { CaseContent } from './types'
@@ -21,20 +21,20 @@ export function BodetCase({ project, showTestimonial = false, testimonial }: { p
   const es = language === 'es'
   return (
     <>
-      <section className="overflow-hidden bg-[#0E241D] pb-20 pt-32 text-white lg:pb-28 lg:pt-44">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+      <section className="flex min-h-screen items-center bg-[#0E241D] pb-10 pt-24 text-white lg:pb-8 lg:pt-24">
+        <div className="mx-auto w-full max-w-7xl px-6 lg:px-10">
           <Link href={`/cases?lang=${language}`} className="inline-flex items-center gap-2 text-sm text-white/70 transition-colors hover:text-white"><ArrowLeft size={16} />{es ? 'Volver a Cases' : 'Voltar para Cases'}</Link>
-          <div className="mt-16 grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <div className="mt-6 grid items-center gap-10 lg:mt-5 lg:grid-cols-2 lg:gap-10">
             <div>
-              <p className="mb-6 text-xs font-medium uppercase tracking-[0.2em] text-[#C8A962]">— {es ? 'CASO INTERNACIONAL' : 'CASE INTERNACIONAL'}</p>
-              <h1 className="text-balance font-serif text-5xl font-bold leading-[1.07] sm:text-6xl lg:text-7xl">Dr. Domingo Bodet</h1>
-              <p className="mt-5 max-w-lg font-serif text-xl leading-snug text-white/85 sm:text-2xl">Especialista en Cirugía de Mohs y Cáncer de Piel</p>
-              <p className="mt-6 flex items-center gap-2 text-sm text-white/65"><MapPin size={16} aria-hidden="true" /><CountryFlag country="es" /> Barcelona, España</p>
-              <p className="mt-7 max-w-lg text-base leading-relaxed text-white/65">{project.summary[language]}</p>
-              <div className="mt-8 flex flex-wrap gap-2">{[es ? 'Web médica' : 'Web Médica', 'SEO & IA (GEO)', 'ES / CA / EN'].map((tag) => <span key={tag} className="rounded-full border border-white/20 px-4 py-2 text-xs font-medium text-white/80">{tag}</span>)}</div>
-              <a href="#sobre" className="mt-12 inline-flex items-center gap-3 text-sm font-medium text-[#C8A962] hover:text-white">{es ? 'Explorar proyecto' : 'Explorar projeto'} <ArrowDown size={17} className="animate-bounce" /></a>
+              <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-[#C8A962]">— {es ? 'CASO INTERNACIONAL' : 'CASE INTERNACIONAL'}</p>
+              <h1 className="font-serif text-4xl font-bold leading-tight sm:text-5xl lg:whitespace-nowrap lg:text-[46px] xl:text-[52px]">Dr. Domingo Bodet</h1>
+              <p className="mt-3 max-w-lg font-serif text-lg leading-snug text-white/85 sm:text-xl">Especialista en Cirugía de Mohs y Cáncer de Piel</p>
+              <p className="mt-4 flex items-center gap-2 text-sm text-white/65"><CountryFlag country="es" square /> Barcelona, España</p>
+              <p className="mt-4 max-w-lg text-base leading-relaxed text-white/65">{project.summary[language]}</p>
+              <div className="mt-5 flex flex-wrap gap-2">{[es ? 'Web médica' : 'Web Médica', 'SEO & IA (GEO)', 'ES / CA / EN'].map((tag) => <span key={tag} className="rounded-full border border-white/20 px-4 py-2 text-xs font-medium text-white/80">{tag}</span>)}</div>
+              <a href="#sobre" className="mt-6 inline-flex items-center gap-3 text-sm font-medium text-[#C8A962] hover:text-white">{es ? 'Explorar proyecto' : 'Explorar projeto'} <ArrowDown size={17} className="animate-bounce" /></a>
             </div>
-            <div className="overflow-hidden rounded-2xl border border-white/10 shadow-2xl"><img src={images.newSite} alt={es ? 'Nueva web del Dr. Bodet en ordenador y móvil' : 'Novo site do Dr. Bodet em computador e celular'} className="aspect-[4/3] h-full w-full object-cover" /></div>
+            <div className="flex items-center justify-center bg-transparent"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Mockup%20Site%20Novo%20Fundo%20trasparente%20Hero%20Section-v40YyAfMUApbFWtLWfg1fUCEc1dGTG.png" alt={es ? 'Nueva web del Dr. Bodet en ordenador y móvil' : 'Novo site do Dr. Bodet em computador e celular'} className="h-auto w-full max-w-[640px] object-contain" /></div>
           </div>
         </div>
       </section>
