@@ -20,6 +20,10 @@ export default defineConfig({
         published: z.boolean(),
         challenge: localized.optional(),
         solution: localized.optional(),
+        technical: z.object({
+          description: localized,
+          items: z.array(z.object({ title: localized, description: localized })),
+        }).optional(),
       }),
     }),
   },

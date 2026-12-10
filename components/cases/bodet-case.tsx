@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check } from 'lucide-react'
 import { useLanguage } from '@/components/language-provider'
 import { CountryFlag } from './country-flag'
 import type { CaseContent } from './types'
@@ -70,7 +70,28 @@ export function BodetCase({ project, showTestimonial = false, testimonial }: { p
               <figure className="overflow-hidden rounded-2xl bg-[#F7F8F6]"><img src={images.stationery} alt={es ? 'Papelería y recetario de la marca Dr. Bodet' : 'Papelaria e receituário da marca Dr. Bodet'} className="aspect-[4/3] w-full object-cover" /><figcaption className="px-6 py-5 text-xs font-medium text-[#65736A]">{es ? 'Papelería médica y recetario' : 'Papelaria Médica & Receituário'}</figcaption></figure>
               <figure className="overflow-hidden rounded-2xl bg-[#F7F8F6]"><img src={images.reception} alt={es ? 'Recepción de la clínica con la identidad Dr. Bodet' : 'Recepção da clínica com a identidade Dr. Bodet'} className="aspect-[4/3] w-full object-cover" /><figcaption className="px-6 py-5 text-xs font-medium text-[#65736A]">{es ? 'Señalización y entorno clínico' : 'Sinalização & Ambiente Clínico'}</figcaption></figure>
             </div>
-            <div className="overflow-hidden rounded-2xl border border-[#ECEFEA] bg-[#F7F8F6]"><img src={images.newSite} alt={es ? 'Presentación de la nueva web del Dr. Bodet' : 'Apresentação do novo site do Dr. Bodet'} className="aspect-[16/8] w-full object-cover" /><div className="flex flex-col gap-7 p-8 lg:flex-row lg:items-center lg:justify-between"><div className="flex flex-wrap gap-2">{['ES • CA • EN', es ? 'SEO médico e IA (GEO)' : 'SEO Médico & IA (GEO)', es ? 'Rendimiento optimizado' : 'Performance otimizada', 'SSL & Cloud Global'].map((tag) => <span key={tag} className="rounded-full border border-[#DDE3DE] bg-white px-4 py-2 text-xs font-medium text-[#0E241D]">{tag}</span>)}</div><a href="https://drbodet.com" target="_blank" rel="noopener noreferrer" className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-[#0E241D] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#24453A]">{es ? 'Visitar web oficial: drbodet.com' : 'Visitar site oficial: drbodet.com'} <ArrowUpRight size={16} /></a></div></div>
+            <div className="overflow-hidden rounded-2xl border border-black/5 bg-[#F7F5F0] lg:grid lg:grid-cols-[7fr_3fr]">
+              <div className="flex items-center justify-center bg-[#F7F5F0]"><img src={images.newSite} alt={es ? 'Presentación de la nueva web del Dr. Bodet en ordenador y móvil' : 'Apresentação do novo site do Dr. Bodet em computador e celular'} className="h-auto w-full object-contain" /></div>
+              <div className="flex flex-col justify-between gap-8 border-t border-black/5 bg-[#F7F5F0] p-6 lg:border-l lg:border-t-0 lg:p-8">
+                <div>
+                  <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-[#B89668]">— {es ? 'INGENIERÍA Y RENDIMIENTO' : 'ENGENHARIA & PERFORMANCE'}</p>
+                  <h3 className="font-serif text-2xl leading-snug text-[#0E241D]">{es ? 'Arquitectura diseñada para Google e IAs' : 'Arquitetura pensada para Google e IAs'}</h3>
+                  <p className="mt-4 text-sm leading-relaxed text-[#5F6C64]">{project.technical?.description[language]}</p>
+                  <ul className="mt-6 flex flex-col gap-5">
+                    {project.technical?.items.map((item) => (
+                      <li key={item.title.pt} className="flex gap-3">
+                        <Check size={16} className="mt-0.5 shrink-0 text-[#B89668]" aria-hidden="true" />
+                        <p className="text-sm leading-relaxed text-[#5F6C64]"><strong className="font-semibold text-[#0E241D]">{item.title[language]}:</strong> {item.description[language]}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="flex flex-col gap-5">
+                  <div className="flex flex-wrap gap-2">{['ES • CA • EN', es ? 'SEO médico e IA (GEO)' : 'SEO Médico & IA (GEO)', es ? 'Rendimiento optimizado' : 'Performance otimizada', 'SSL & Cloud Global'].map((tag) => <span key={tag} className="rounded-full border border-[#DDE3DE] bg-white px-3 py-1.5 text-xs font-medium text-[#0E241D]">{tag}</span>)}</div>
+                  <a href="https://drbodet.com" target="_blank" rel="noopener noreferrer" className="inline-flex w-fit items-center gap-2 rounded-full bg-[#0E241D] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#24453A]">{es ? 'Visitar web oficial: drbodet.com' : 'Visitar site oficial: drbodet.com'} <ArrowUpRight size={16} /></a>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
