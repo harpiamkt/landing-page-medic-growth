@@ -18,6 +18,7 @@ const translations: Record<string, string> = {
   'Como Funciona': 'Cómo funciona',
   'Como funciona': 'Cómo funciona',
   'Case': 'Casos de éxito',
+  'Cases': 'Casos de éxito',
   'Falar no Whatsapp': 'Hablar por WhatsApp',
   'Fechar menu': 'Cerrar menú',
   'Abrir menu': 'Abrir menú',
@@ -212,6 +213,7 @@ function applyTranslations(root: HTMLElement, language: Language, originalText: 
   let node: Node | null
   while ((node = walker.nextNode())) {
     const textNode = node as Text
+    if (textNode.parentElement?.closest('[data-localized]')) continue
     if (!originalText.has(textNode)) originalText.set(textNode, textNode.nodeValue ?? '')
     const original = originalText.get(textNode) ?? ''
     const trimmed = original.trim()
@@ -228,9 +230,11 @@ function applyTranslations(root: HTMLElement, language: Language, originalText: 
 
   const elements = root.querySelectorAll<HTMLElement>('*')
   for (const element of elements) {
+    if (element.closest('[data-localized]')) continue
     const attrNames = ['placeholder', 'aria-label', 'title', 'href']
     for (const name of attrNames) {
       if (!element.hasAttribute(name)) continue
+      if (name === 'href' && !element.getAttribute(name)?.startsWith('https://wa.me/')) continue
       let values = originalAttributes.get(element)
       if (!values) {
         values = new Map()
