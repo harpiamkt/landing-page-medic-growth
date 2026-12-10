@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, MessageCircle } from 'lucide-react'
 import { useLanguage } from '@/components/language-provider'
+import { usePathname, useRouter } from 'next/navigation'
 
 function LanguageSwitcher({ inverse = false }: { inverse?: boolean }) {
   const { language, setLanguage } = useLanguage()
@@ -45,11 +46,13 @@ const navLinks = [
   { label: 'Quem Somos', href: '#quem-somos' },
   { label: 'Serviços', href: '#servicos' },
   { label: 'Como Funciona', href: '#como-funciona' },
-  { label: 'Case', href: '#case' },
+  { label: 'Cases', href: '/cases' },
 ]
 
 export function Navbar() {
   const { language } = useLanguage()
+  const router = useRouter()
+  const pathname = usePathname()
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
 
@@ -61,6 +64,14 @@ export function Navbar() {
 
   const handleNavClick = (href: string) => {
     setMobileOpen(false)
+    if (href.startsWith('/')) {
+      router.push(`${href}?lang=${language}`)
+      return
+    }
+    if (pathname !== '/') {
+      router.push(`/?lang=${language}${href}`)
+      return
+    }
     const el = document.querySelector(href)
     if (el) el.scrollIntoView({ behavior: 'smooth' })
   }
@@ -80,8 +91,8 @@ export function Navbar() {
         <div className="max-w-7xl mx-auto px-6 lg:px-10 h-16 lg:h-20 flex items-center justify-between">
           {/* Logo */}
           <a
-            href="#"
-            onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }) }}
+            href={`/?lang=${language}`}
+            onClick={(e) => { e.preventDefault(); if (pathname === '/') window.scrollTo({ top: 0, behavior: 'smooth' }); else router.push(`/?lang=${language}`) }}
             className="flex-shrink-0"
             aria-label="Medic Growth - página inicial"
           >
@@ -101,7 +112,11 @@ export function Navbar() {
 
           {/* Desktop Nav */}
           <nav className="hidden lg:flex items-center gap-8" aria-label="Navegação principal">
-            {navLinks.map((link) => (
+            {navLinks.map((link) => link.href === '/cases' ? (
+              <a key={link.href} href={`/cases?lang=${language}`} className={`text-sm font-medium tracking-wide transition-colors duration-200 hover:opacity-70 ${scrolled ? 'text-[#111111]' : 'text-white/90'}`}>
+                {link.label}
+              </a>
+            ) : (
               <button
                 key={link.href}
                 onClick={() => handleNavClick(link.href)}
@@ -138,7 +153,7 @@ export function Navbar() {
             <LanguageSwitcher inverse={!scrolled} />
             {/* Mobile Menu Toggle */}
             <button
-            className={`md:hidden p-2 rounded-lg transition-colors ${
+            className={`lg:hidden p-2 rounded-lg transition-colors ${
               scrolled ? 'text-[#111111] hover:bg-gray-100' : 'text-white hover:bg-white/10'
             }`}
             onClick={() => setMobileOpen((v) => !v)}
@@ -161,7 +176,11 @@ export function Navbar() {
             className="fixed inset-0 z-40 bg-[#0D2625] flex flex-col pt-20 pb-10 px-8"
           >
             <nav className="flex flex-col gap-6 mt-8" aria-label="Menu mobile">
-              {navLinks.map((link, i) => (
+              {navLinks.map((link, i) => link.href === '/cases' ? (
+                <motion.a key={link.href} href={`/cases?lang=${language}`} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.07 }} className="text-2xl font-serif text-white/90 text-left hover:text-[#C9A96E] transition-colors">
+                  {link.label}
+                </motion.a>
+              ) : (
                 <motion.button
                   key={link.href}
                   initial={{ opacity: 0, x: -20 }}

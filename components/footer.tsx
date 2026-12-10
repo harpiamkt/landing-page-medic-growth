@@ -3,8 +3,12 @@
 import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { Globe, Link2, MessageCircle, ArrowUp } from 'lucide-react'
+import { useLanguage } from '@/components/language-provider'
+import { usePathname } from 'next/navigation'
 
 export function Footer() {
+  const { language } = useLanguage()
+  const pathname = usePathname()
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
 
   return (
@@ -127,10 +131,12 @@ export function Footer() {
 
             <div className="mt-8">
               <a
-                href="#cta"
+                href={`/?lang=${language}#cta`}
                 onClick={(e) => {
-                  e.preventDefault()
-                  document.querySelector('#cta')?.scrollIntoView({ behavior: 'smooth' })
+                  if (pathname === '/') {
+                    e.preventDefault()
+                    document.querySelector('#cta')?.scrollIntoView({ behavior: 'smooth' })
+                  }
                 }}
                 className="inline-flex items-center gap-2 bg-[#0D2625] text-white font-semibold px-5 py-2.5 rounded-full text-xs hover:bg-[#1a3d3b] transition-all duration-300 active:scale-95"
               >
