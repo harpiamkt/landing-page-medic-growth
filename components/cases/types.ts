@@ -10,4 +10,11 @@ export type CaseContent = {
   published: boolean
   challenge?: { pt: string; es: string }
   solution?: { pt: string; es: string }
+  technical?: {
+    description: { pt: string; es: string }
+    items: Array<{
+      title: { pt: string; es: string }
+      description: { pt: string; es: string }
+    }>
+  }
 }
